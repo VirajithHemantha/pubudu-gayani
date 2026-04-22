@@ -12,7 +12,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { Calendar, Clock, MapPin, Heart, Volume2, VolumeX, Sparkles } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
-const WEDDING_DATE = new Date("2026-05-28T18:30:00");
+const WEDDING_DATE = new Date("2026-05-27T10:00:00");
 const GOOGLE_SCRIPT_WEB_APP_URL = import.meta.env.VITE_GOOGLE_SCRIPT_WEB_APP_URL ?? "";
 
 export default function App() {
@@ -172,7 +172,29 @@ export default function App() {
           transition={{ duration: 1 }}
           className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(138,109,59,0.25),transparent_38%),radial-gradient(circle_at_80%_75%,rgba(92,74,40,0.22),transparent_40%),linear-gradient(140deg,#d8cfbc_0%,#c4baaa_50%,#b5a992_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(150,123,182,0.15),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(112,81,148,0.12),transparent_40%),linear-gradient(160deg,#FAF9F6_0%,#F3E8FF_50%,#E6E6FA_100%)]" />
+
+          {/* Animated Background Orbs */}
+          <motion.div
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.1, 0.2, 0.1],
+              x: [0, 50, 0],
+              y: [0, 30, 0]
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-purple-200/30 rounded-full blur-[100px]"
+          />
+          <motion.div
+            animate={{
+              scale: [1.2, 1, 1.2],
+              opacity: [0.1, 0.2, 0.1],
+              x: [0, -50, 0],
+              y: [0, -30, 0]
+            }}
+            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+            className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-lavender-200/30 rounded-full blur-[120px]"
+          />
 
           {[...Array(10)].map((_, i) => (
             <motion.div
@@ -197,6 +219,15 @@ export default function App() {
             />
           ))}
 
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+            className="mb-12 text-center z-10"
+          >
+            <span className="text-[10px] uppercase tracking-[0.8em] text-gold-dark/60 font-bold block">A Journey of Love Begins</span>
+          </motion.div>
+
           <div className="relative flex items-center justify-center z-10">
             {/* Outer Halo */}
             <motion.div
@@ -210,12 +241,12 @@ export default function App() {
 
             {/* Pulsing Heart Frame */}
             <motion.div
-              animate={{ 
+              animate={{
                 scale: [1, 1.1, 1],
                 opacity: [0.5, 1, 0.5]
               }}
-              transition={{ 
-                duration: 2, 
+              transition={{
+                duration: 2,
                 repeat: Infinity,
                 ease: "easeInOut"
               }}
@@ -231,33 +262,36 @@ export default function App() {
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1.5, ease: "easeOut" }}
-              className="relative w-[280px] h-[280px] md:w-[400px] md:h-[400px] flex flex-col items-center justify-center"
+              className="relative w-[320px] h-[320px] md:w-[480px] md:h-[480px] flex flex-col items-center justify-center"
             >
               <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full text-gold fill-none stroke-current stroke-[0.6] drop-shadow-[0_0_14px_rgba(138,109,59,0.4)]">
                 <path d="M100 180c-20-20-80-70-80-110 0-30 20-50 50-50 15 0 25 10 30 15 5-5 15-15 30-15 30 0 50 20 50 50 0 40-60 90-80 110z" />
               </svg>
-              
+
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8, duration: 1 }}
                 className="text-center z-10"
               >
-                <span className="text-[10px] uppercase tracking-[0.45em] text-gold-dark/70 font-semibold block mb-4">Together Forever</span>
-                <h1 className="text-5xl md:text-7xl font-display text-ink mb-2 leading-none">Viraj</h1>
-                <span className="text-3xl md:text-4xl font-serif italic text-gold block mb-2">&</span>
-                <h1 className="text-5xl md:text-7xl font-display text-ink leading-none">Sandu</h1>
+                <h1 className="text-4xl md:text-6xl font-display text-ink mb-2 leading-none tracking-tight">Ramesh</h1>
+                <div className="flex items-center justify-center gap-6 my-4">
+                  <div className="h-px w-8 bg-gold/30" />
+                  <span className="text-2xl md:text-4xl font-serif italic text-gold-dark">&</span>
+                  <div className="h-px w-8 bg-gold/30" />
+                </div>
+                <h1 className="text-4xl md:text-6xl font-display text-ink leading-none tracking-tight">Sewwandi</h1>
               </motion.div>
             </motion.div>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 2, duration: 1 }}
             className="mt-12 text-center z-10"
           >
-            <div className="flex gap-2">
+            <div className="flex gap-3 justify-center">
               {[0, 1, 2].map((i) => (
                 <motion.div
                   key={i}
@@ -267,7 +301,7 @@ export default function App() {
                 />
               ))}
             </div>
-            <p className="text-[10px] uppercase tracking-[0.35em] text-stone-500 mt-4">Crafting your invitation experience</p>
+            <p className="text-[9px] uppercase tracking-[0.5em] text-stone-400 mt-6 font-medium">Wedding Invitation Loading...</p>
           </motion.div>
         </motion.div>
       ) : !showWebsite ? (
@@ -292,29 +326,35 @@ export default function App() {
               <div className="envelope-flap" />
               <div className="envelope-glow" />
 
-              <div className="envelope-card">
-                <Sparkles className="text-gold mb-4" size={26} />
-                <h2 className="text-3xl font-display mb-4">You Are Gracefully Invited</h2>
-                <p className="text-stone-500 font-serif italic text-lg mb-6">
-                  To witness and bless the union of <br />
-                  <span className="text-gold-dark font-bold not-italic tracking-wide">Viraj & Sandu</span>
-                </p>
-                <div className="h-px w-12 bg-gold/30 mb-6" />
-                <p className="text-stone-400 text-[10px] uppercase tracking-[0.3em]">A private invitation awaits inside</p>
+              <div className="envelope-card glass relative">
+                <div className="absolute inset-4 border border-gold/10 pointer-events-none" />
+                <Sparkles className="text-gold mb-6 opacity-60" size={20} />
+                <h2 className="text-2xl md:text-3xl font-display mb-6 tracking-wide">You Are Gracefully Invited</h2>
+                <div className="flex flex-col items-center gap-2 mb-8">
+                  <p className="text-stone-400 text-[9px] uppercase tracking-[0.4em] mb-4">To witness and bless the union of</p>
+                  <span className="text-4xl md:text-5xl font-serif italic text-gold-dark tracking-wider drop-shadow-sm px-4">Ramesh & Sewwandi</span>
+                </div>
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="h-px w-6 bg-gold/20" />
+                  <Heart size={12} className="text-gold/40" />
+                  <div className="h-px w-6 bg-gold/20" />
+                </div>
+                <p className="text-stone-400 text-[8px] uppercase tracking-[0.5em] font-bold">A private invitation awaits inside</p>
               </div>
 
               <motion.div
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                style={{ x: "-50%", y: "-50%" }}
                 className="gold-seal"
                 onClick={handleOpenEnvelope}
               >
                 <Heart size={24} fill="white" />
               </motion.div>
             </div>
-            
+
             {!isEnvelopeOpened && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="text-center mt-10"
@@ -327,7 +367,7 @@ export default function App() {
           </div>
         </motion.div>
       ) : (
-        <motion.div 
+        <motion.div
           key="main-website"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -342,13 +382,13 @@ export default function App() {
           />
 
           {/* Scroll Progress Rail */}
-          <motion.div 
+          <motion.div
             style={{ scaleY: scrollYProgress }}
             className="fixed left-0 top-0 bottom-0 w-1 bg-gold origin-top z-50 hidden md:block"
           />
 
           {/* Floating Audio Control (Visual) */}
-          <button 
+          <button
             onClick={() => setIsMuted(!isMuted)}
             className="fixed top-8 right-8 z-50 w-12 h-12 rounded-full glass flex items-center justify-center text-gold-dark hover:scale-110 transition-transform"
           >
@@ -359,25 +399,25 @@ export default function App() {
           <section className="relative h-screen flex flex-col md:flex-row overflow-hidden border-b border-gold/10">
             {/* Left Pane: Image */}
             <div className="relative w-full md:w-1/2 h-1/2 md:h-full overflow-hidden">
-              <motion.div 
+              <motion.div
                 initial={{ scale: 1.2 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 3, ease: "easeOut" }}
                 className="absolute inset-0"
               >
-                <img 
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000" 
-                  alt="Wedding Background" 
-                  className="w-full h-full object-cover grayscale-[0.2] brightness-90"
+                <img
+                  src="https://i.pinimg.com/736x/37/e4/80/37e480705c02260bd610c379e33351a3.jpg"
+                  alt="Wedding Background"
+                  className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gold/5 mix-blend-overlay" />
-              
+
               {/* Vertical Rail Text */}
               <div className="absolute left-8 bottom-12 hidden md:block">
                 <span className="vertical-text text-[10px] uppercase tracking-[0.8em] text-white/60 font-medium">
-                  EST. MAY TWENTY EIGHTH • TWO THOUSAND TWENTY SIX
+                  EST. MAY TWENTY SEVENTH • TWO THOUSAND TWENTY SIX
                 </span>
               </div>
             </div>
@@ -395,15 +435,15 @@ export default function App() {
                     The Union of Two Souls
                   </span>
                 </div>
-                
+
                 <h1 className="text-7xl md:text-[120px] leading-[0.85] mb-12 font-display">
-                  Viraj <br />
-                  <span className="italic text-gold-dark ml-8 md:ml-16">&</span> Sandu
+                  Ramesh <br />
+                  <span className="italic text-gold-dark ml-8 md:ml-16">&</span> Sewwandi
                 </h1>
 
                 <div className="flex flex-col gap-6">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-5xl font-serif italic text-gold">28</span>
+                    <span className="text-5xl font-serif italic text-gold">27</span>
                     <div className="flex flex-col">
                       <span className="text-xs uppercase tracking-widest font-bold">May</span>
                       <span className="text-xs uppercase tracking-widest text-stone-400">2026</span>
@@ -416,12 +456,12 @@ export default function App() {
               </motion.div>
 
               {/* Scroll Indicator */}
-              <motion.div 
+              <motion.div
                 style={{ opacity }}
                 className="absolute bottom-12 right-12 flex flex-col items-center gap-4"
               >
                 <span className="vertical-text text-[9px] uppercase tracking-[0.4em] text-stone-400">Scroll</span>
-                <motion.div 
+                <motion.div
                   animate={{ y: [0, 12, 0] }}
                   transition={{ repeat: Infinity, duration: 2 }}
                   className="w-px h-12 bg-gold/30"
@@ -431,12 +471,12 @@ export default function App() {
           </section>
 
           {/* Countdown: Minimalist Data Grid */}
-          <section className="py-32 bg-[#e5ded0] relative">
+          <section className="py-32 bg-ivory-dark relative">
             <div className="max-w-6xl mx-auto px-8">
               <div className="grid grid-cols-2 md:grid-cols-4 border border-gold/20">
                 {Object.entries(timeLeft).map(([unit, value], index) => (
                   <div key={unit} className={`p-12 flex flex-col items-center justify-center ${index !== 3 ? 'border-r border-gold/20' : ''} ${index < 2 ? 'border-b md:border-b-0 border-gold/20' : ''}`}>
-                    <motion.span 
+                    <motion.span
                       initial={{ opacity: 0, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       className="text-6xl md:text-8xl font-display text-ink mb-4"
@@ -457,7 +497,7 @@ export default function App() {
           <section className="py-40 bg-ivory-dark relative overflow-hidden">
             {/* Decorative Oversized Number */}
             <div className="absolute -left-20 top-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-              <span className="text-[400px] font-display leading-none">05</span>
+              <span className="text-[400px] font-display leading-none">27</span>
             </div>
 
             <div className="max-w-4xl mx-auto px-8 relative z-10">
@@ -471,14 +511,17 @@ export default function App() {
                     The <br />
                     <span className="italic text-gold">Invitation</span>
                   </h2>
-                  <div className="space-y-8 text-stone-600 font-serif text-xl italic leading-relaxed">
-                    <p>
-                      "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
-                    </p>
-                    <p>
-                      We request the honor of your presence as we exchange our vows and begin our new life together.
-                    </p>
-                  </div>
+                  <p className="text-stone-600 font-serif text-lg italic leading-relaxed text-center md:text-left mb-4">
+                    Mr. & Mrs. Marasingha <br />
+                    <span className="text-sm not-italic uppercase tracking-widest text-stone-400">Groom's Parents</span>
+                  </p>
+                  <p className="text-stone-600 font-serif text-lg italic leading-relaxed text-center md:text-left mb-8">
+                    Mr. & Mrs. Weerarathne <br />
+                    <span className="text-sm not-italic uppercase tracking-widest text-stone-400">Bride's Parents</span>
+                  </p>
+                  <p className="font-serif text-xl italic leading-relaxed">
+                    We request the honor of your presence as we exchange our vows and begin our new life together.
+                  </p>
                 </motion.div>
 
                 <motion.div
@@ -488,9 +531,9 @@ export default function App() {
                   className="relative aspect-[4/5] rounded-t-full border-t border-x border-gold/30 p-4"
                 >
                   <div className="w-full h-full rounded-t-full overflow-hidden">
-                    <img 
-                      src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1000" 
-                      alt="Invitation Detail" 
+                    <img
+                      src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&q=80&w=1000"
+                      alt="Invitation Detail"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
@@ -514,17 +557,17 @@ export default function App() {
                 </div>
                 <div className="h-px flex-1 bg-gold/20 mx-8 hidden md:block" />
                 <div className="text-right">
-                  <span className="text-stone-400 font-serif italic text-xl">Monarch Imperial</span>
+                  <span className="text-stone-400 font-serif italic text-xl">Royal Dream Palace</span>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-3 gap-px bg-gold/20 border border-gold/20">
                 {[
-                  { icon: <Calendar size={24} />, title: "The Date", detail: "Thursday, May 28", sub: "2026" },
-                  { icon: <Clock size={24} />, title: "The Time", detail: "06:30 PM", sub: "Arrival & Cocktails" },
-                  { icon: <MapPin size={24} />, title: "The Venue", detail: "Monarch Imperial", sub: "Sri Jayawardenepura Kotte" }
+                  { icon: <Calendar size={24} />, title: "The Date", detail: "Wednesday, May 27", sub: "2026" },
+                  { icon: <Clock size={24} />, title: "The Time", detail: "10:00 AM", sub: "Poruwa Ceremony" },
+                  { icon: <MapPin size={24} />, title: "The Venue", detail: "Royal Dream Palace", sub: "Aththanagalla" }
                 ].map((item, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     whileHover={{ backgroundColor: "rgba(212, 175, 55, 0.05)" }}
                     className="bg-ink p-16 flex flex-col items-center text-center group transition-colors"
@@ -541,38 +584,24 @@ export default function App() {
             </div>
           </section>
 
-          {/* Venue Location */}
-          <section className="py-32 bg-ivory border-t border-gold/10">
-            <div className="max-w-6xl mx-auto px-8">
-              <div className="grid md:grid-cols-2 gap-10 items-center">
+          <section className="py-32 bg-[#F3E8FF] border-t border-gold/10">
+            <div className="max-w-4xl mx-auto px-8">
+              <div className="flex flex-col items-center text-center">
                 <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="rounded-3xl overflow-hidden border border-gold/20 shadow-2xl"
-                >
-                  <img
-                    src="/1.jpg"
-                    alt="Venue Location"
-                    className="w-full h-[360px] md:h-[460px] object-cover"
-                  />
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  className="bg-white border border-gold/20 rounded-3xl p-8 md:p-12"
+                  className="bg-white border border-gold/20 rounded-3xl p-8 md:p-12 w-full shadow-xl"
                 >
                   <span className="text-gold-dark uppercase tracking-[0.4em] text-[10px] font-bold block mb-4">Venue Location</span>
-                  <h2 className="text-4xl md:text-5xl font-display mb-6">Monarch Imperial</h2>
-                  <p className="text-stone-500 font-serif italic text-xl mb-8">Sri Jayawardenepura Kotte, Sri Lanka</p>
+                  <h2 className="text-4xl md:text-5xl font-display mb-6">Royal Dream Palace</h2>
+                  <p className="text-stone-500 font-serif italic text-xl mb-8">Aththanagalla, Sri Lanka</p>
                   <div className="space-y-3 text-stone-500 text-sm uppercase tracking-[0.2em]">
-                    <p>Thursday, May 28, 2026</p>
-                    <p>06:30 PM Onwards</p>
+                    <p>Wednesday, May 27, 2026</p>
+                    <p>10:00 AM - 04:00 PM</p>
                   </div>
                   <a
-                    href="https://maps.google.com/?q=Monarch+Imperial+Sri+Jayawardenepura+Kotte"
+                    href="https://maps.google.com/?q=Royal+Dream+Palace+Aththanagalla"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-ink text-ivory rounded-full text-[10px] uppercase tracking-[0.35em] font-bold hover:bg-gold transition-colors"
@@ -586,7 +615,7 @@ export default function App() {
           </section>
 
           {/* RSVP: Minimal Luxury */}
-          <section className="py-40 bg-[#f2eadc] border-t border-gold/10">
+          <section className="py-40 bg-ivory-dark border-t border-gold/10">
             <div className="max-w-2xl mx-auto px-8 text-center">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -596,9 +625,9 @@ export default function App() {
                 <Sparkles className="text-gold mx-auto mb-8" size={32} />
                 <h2 className="text-5xl md:text-6xl font-display mb-6">Will You Join Us?</h2>
                 <p className="text-stone-400 font-serif italic text-xl mb-16">
-                  Kindly respond by the thirtieth of April
+                  Kindly respond by the twenty seventh of April
                 </p>
-                
+
                 <form className="space-y-10 text-left" onSubmit={handleRsvpSubmit}>
                   <div>
                     <label className="text-[10px] uppercase tracking-[0.35em] font-bold text-stone-400 block mb-3">Full Name</label>
@@ -626,8 +655,6 @@ export default function App() {
                     >
                       <option>1 Guest (Just Me)</option>
                       <option>2 Guests</option>
-                      <option>3 Guests</option>
-                      <option>4 Guests</option>
                     </select>
                   </div>
 
@@ -685,7 +712,7 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 onSubmit={handleWishSubmit}
-                className="bg-[#f2eadc] border border-gold/20 rounded-3xl p-8 md:p-10 space-y-6"
+                className="bg-ivory border border-gold/20 rounded-3xl p-8 md:p-10 space-y-6"
               >
                 <input
                   type="text"
@@ -729,8 +756,8 @@ export default function App() {
           <footer className="py-24 bg-ivory-dark text-center">
             <div className="max-w-4xl mx-auto px-8">
               <div className="h-px w-full bg-gold/10 mb-16" />
-              <h2 className="text-4xl font-display mb-4">V <span className="text-gold italic">&</span> S</h2>
-              <p className="text-[9px] uppercase tracking-[0.6em] text-stone-400 mb-12">Viraj & Sandu • 2026</p>
+              <h2 className="text-4xl font-display mb-4">R <span className="text-gold italic">&</span> S</h2>
+              <p className="text-[9px] uppercase tracking-[0.6em] text-stone-400 mb-12">Ramesh & Sewwandi • 2026</p>
               <div className="flex justify-center gap-8 text-gold/40">
                 <Heart size={16} />
                 <Sparkles size={16} />
