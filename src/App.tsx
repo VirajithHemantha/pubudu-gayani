@@ -9,21 +9,163 @@
  */
 
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import { Calendar, Clock, MapPin, Heart, Volume2, VolumeX, Sparkles } from "lucide-react";
+import { Calendar, Clock, MapPin, Heart, Volume2, VolumeX, Sparkles, Copy, ExternalLink, UserPlus, Users as UsersIcon } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { BrowserRouter, Routes, Route, useSearchParams } from "react-router-dom";
 
 const WEDDING_DATE = new Date("2026-05-27T10:00:00");
 const GOOGLE_SCRIPT_WEB_APP_URL = import.meta.env.VITE_GOOGLE_SCRIPT_WEB_APP_URL ?? "";
 
-export default function App() {
+function AdminPage() {
+  const [prefix, setPrefix] = useState("Mr.");
+  const [name, setName] = useState("");
+  const [place, setPlace] = useState("");
+  const [mode, setMode] = useState("single");
+  const [generatedLink, setGeneratedLink] = useState("");
+
+  const generateLink = () => {
+    const baseUrl = window.location.origin;
+    const params = new URLSearchParams();
+    if (name) params.set("n", name);
+    if (prefix) params.set("t", prefix);
+    if (place) params.set("p", place);
+    params.set("m", mode === "both" ? "2" : "1");
+    setGeneratedLink(`${baseUrl}?${params.toString()}`);
+  };
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(generatedLink);
+  };
+
+  return (
+    <div className="min-h-screen bg-[radial-gradient(circle_at_20%_20%,rgba(150,123,182,0.1),transparent_40%),linear-gradient(160deg,#FAF9F6_0%,#F3E8FF_100%)] flex items-center justify-center p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-white/80 backdrop-blur-xl p-10 rounded-[40px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] max-w-xl w-full border border-white"
+      >
+        <div className="flex flex-col items-center mb-10 text-center">
+          <div className="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center text-gold mb-4">
+            <UserPlus size={32} />
+          </div>
+          <h1 className="text-4xl font-display text-ink">Invitation Portal</h1>
+          <p className="text-stone-500 font-serif italic mt-2 text-lg">Generate personalized guest links</p>
+        </div>
+
+        <div className="space-y-8">
+          <div className="grid grid-cols-2 gap-6">
+            <div className="col-span-1">
+              <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400 block mb-3">Prefix / Title</label>
+              <select
+                value={prefix}
+                onChange={(e) => setPrefix(e.target.value)}
+                className="w-full bg-ivory-dark/30 border border-gold/20 rounded-2xl px-5 py-4 focus:border-gold outline-none transition-all text-stone-600 appearance-none"
+              >
+                <option>Mr.</option>
+                <option>Mrs.</option>
+                <option>Miss</option>
+                <option>Mr. & Mrs.</option>
+                <option>Family of</option>
+              </select>
+            </div>
+            <div className="col-span-1">
+              <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400 block mb-3">RSVP Mode</label>
+              <div className="flex bg-ivory-dark/30 p-1 rounded-2xl border border-gold/10">
+                <button
+                  onClick={() => setMode("single")}
+                  className={`flex-1 py-3 rounded-xl text-[10px] uppercase tracking-widest font-bold transition-all ${mode === "single" ? "bg-white text-gold shadow-sm" : "text-stone-400"}`}
+                >
+                  Single
+                </button>
+                <button
+                  onClick={() => setMode("both")}
+                  className={`flex-1 py-3 rounded-xl text-[10px] uppercase tracking-widest font-bold transition-all ${mode === "both" ? "bg-white text-gold shadow-sm" : "text-stone-400"}`}
+                >
+                  Couple
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400 block mb-3">Guest Full Name</label>
+            <input
+              type="text"
+              placeholder="e.g. John Doe"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full bg-ivory-dark/30 border border-gold/20 rounded-2xl px-5 py-4 focus:border-gold outline-none transition-all font-serif italic text-xl placeholder:text-stone-300"
+            />
+          </div>
+
+          <div>
+            <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400 block mb-3">Guest Place / City</label>
+            <input
+              type="text"
+              placeholder="e.g. Colombo"
+              value={place}
+              onChange={(e) => setPlace(e.target.value)}
+              className="w-full bg-ivory-dark/30 border border-gold/20 rounded-2xl px-5 py-4 focus:border-gold outline-none transition-all font-serif italic text-xl placeholder:text-stone-300"
+            />
+          </div>
+
+          <button
+            onClick={generateLink}
+            className="w-full bg-ink text-ivory py-5 rounded-2xl text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-gold transition-all duration-500 shadow-xl"
+          >
+            Generate Exclusive Link
+          </button>
+
+          {generatedLink && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="mt-10 p-8 bg-ivory-dark/50 rounded-3xl border border-gold/10"
+            >
+              <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400 block mb-4">Personalized Link</label>
+              <div className="flex items-center gap-3 bg-white p-2 rounded-2xl border border-gold/5 shadow-inner">
+                <input
+                  readOnly
+                  value={generatedLink}
+                  className="flex-1 bg-transparent px-4 py-2 outline-none text-xs text-stone-600 truncate"
+                />
+                <button
+                  onClick={copyToClipboard}
+                  className="p-3 bg-gold/10 text-gold rounded-xl hover:bg-gold hover:text-white transition-all"
+                >
+                  <Copy size={18} />
+                </button>
+                <a
+                  href={generatedLink}
+                  target="_blank"
+                  className="p-3 bg-ink text-ivory rounded-xl hover:bg-gold transition-all"
+                >
+                  <ExternalLink size={18} />
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+export function MainApp() {
+  const [searchParams] = useSearchParams();
+  const guestName = searchParams.get("n");
+  const guestPrefix = searchParams.get("t");
+  const guestPlace = searchParams.get("p");
+  const guestMode = searchParams.get("m") || "1";
+
   const [isLoading, setIsLoading] = useState(true);
   const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
   const [showWebsite, setShowWebsite] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const [isMuted, setIsMuted] = useState(true);
   const [rsvpForm, setRsvpForm] = useState({
-    fullName: "",
-    guests: "1 Guest (Just Me)",
+    fullName: guestName ? `${guestPrefix ? guestPrefix + " " : ""}${guestName}` : "",
+    guests: guestMode === "2" ? "Both Coming" : "Coming",
     dietaryNotes: ""
   });
   const [wishForm, setWishForm] = useState({
@@ -330,6 +472,20 @@ export default function App() {
                 <div className="absolute inset-4 border border-gold/10 pointer-events-none" />
                 <Sparkles className="text-gold mb-6 opacity-60" size={20} />
                 <h2 className="text-2xl md:text-3xl font-display mb-6 tracking-wide">You Are Gracefully Invited</h2>
+
+                {guestName && (
+                  <div className="mb-8">
+                    <p className="text-gold-dark font-serif italic text-2xl md:text-3xl mb-1">
+                      {guestPrefix} {guestName}
+                    </p>
+                    {guestPlace && (
+                      <p className="text-stone-400 text-[10px] uppercase tracking-[0.3em]">
+                        From {guestPlace}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <div className="flex flex-col items-center gap-2 mb-8">
                   <p className="text-stone-400 text-[9px] uppercase tracking-[0.4em] mb-4">To witness and bless the union of</p>
                   <span className="text-4xl md:text-5xl font-serif italic text-gold-dark tracking-wider drop-shadow-sm px-4">Ramesh & Sewwandi</span>
@@ -406,7 +562,7 @@ export default function App() {
                 className="absolute inset-0"
               >
                 <img
-                  src="https://i.pinimg.com/736x/37/e4/80/37e480705c02260bd610c379e33351a3.jpg"
+                  src="/Screenshot 2026-04-23 163309.png"
                   alt="Wedding Background"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
@@ -429,6 +585,17 @@ export default function App() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5, duration: 1.2 }}
               >
+                {guestName && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1, duration: 1 }}
+                    className="mb-6"
+                  >
+                    <span className="text-stone-400 font-serif italic text-2xl">Welcome,</span>
+                    <span className="text-gold-dark font-serif italic text-2xl ml-2">{guestPrefix} {guestName}</span>
+                  </motion.div>
+                )}
                 <div className="flex items-center gap-4 mb-8">
                   <div className="h-px w-12 bg-gold" />
                   <span className="text-gold-dark uppercase tracking-[0.4em] text-[10px] font-semibold">
@@ -519,6 +686,11 @@ export default function App() {
                     Mr. & Mrs. Weerarathne <br />
                     <span className="text-sm not-italic uppercase tracking-widest text-stone-400">Bride's Parents</span>
                   </p>
+                  {guestName && (
+                    <p className="text-gold-dark font-serif text-2xl italic mb-6">
+                      Dear {guestPrefix} {guestName},
+                    </p>
+                  )}
                   <p className="font-serif text-xl italic leading-relaxed">
                     We request the honor of your presence as we exchange our vows and begin our new life together.
                   </p>
@@ -624,6 +796,11 @@ export default function App() {
               >
                 <Sparkles className="text-gold mx-auto mb-8" size={32} />
                 <h2 className="text-5xl md:text-6xl font-display mb-6">Will You Join Us?</h2>
+                {guestName && (
+                  <p className="text-gold-dark font-serif italic text-2xl mb-4">
+                    {guestName}, we would be honored to have you.
+                  </p>
+                )}
                 <p className="text-stone-400 font-serif italic text-xl mb-16">
                   Kindly respond by the twenty seventh of April
                 </p>
@@ -644,7 +821,7 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] uppercase tracking-[0.35em] font-bold text-stone-400 block mb-3">Guests</label>
+                    <label className="text-[10px] uppercase tracking-[0.35em] font-bold text-stone-400 block mb-3">RSVP Confirmation</label>
                     <select
                       value={rsvpForm.guests}
                       onChange={(e) => {
@@ -653,8 +830,18 @@ export default function App() {
                       }}
                       className="w-full bg-transparent border border-gold/30 rounded-2xl px-5 py-4 focus:border-gold outline-none transition-all text-stone-600"
                     >
-                      <option>1 Guest (Just Me)</option>
-                      <option>2 Guests</option>
+                      {guestMode === "2" ? (
+                        <>
+                          <option>Both Coming</option>
+                          <option>One Coming</option>
+                          <option>None Coming</option>
+                        </>
+                      ) : (
+                        <>
+                          <option>Coming</option>
+                          <option>Not Coming</option>
+                        </>
+                      )}
                     </select>
                   </div>
 
@@ -768,6 +955,17 @@ export default function App() {
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/" element={<MainApp />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
