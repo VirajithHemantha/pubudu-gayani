@@ -149,7 +149,7 @@ export function MainApp() {
   const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
   const [showWebsite, setShowWebsite] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [rsvpForm, setRsvpForm] = useState({
     fullName: guestName ? `${guestPrefix ? guestPrefix + " " : ""}${guestName}` : "",
     guests: guestMode === "2" ? "Both Coming" : "Coming"
@@ -276,7 +276,7 @@ export function MainApp() {
     audio.volume = 0.4;
     audio.muted = isMuted;
 
-    if (showWebsite && !isMuted) {
+    if ((isEnvelopeOpened || showWebsite) && !isMuted) {
       void audio.play().catch(() => {
         // Playback can fail until a user interaction occurs.
       });
@@ -285,7 +285,7 @@ export function MainApp() {
     if (isMuted) {
       audio.pause();
     }
-  }, [isMuted, showWebsite]);
+  }, [isMuted, showWebsite, isEnvelopeOpened]);
 
   return (
     <AnimatePresence mode="wait">
@@ -518,6 +518,7 @@ export function MainApp() {
             ref={audioRef}
             src="/paulyudin-wedding-485932.mp3"
             loop
+            autoPlay
             preload="auto"
           />
 
