@@ -786,7 +786,7 @@ export function MainApp() {
                   </p>
                 )}
                 <p className="text-stone-400 font-serif italic text-xl mb-16">
-                  Kindly respond by the fifteenth of May
+                  Kindly respond by the twenty-fifth of April
                 </p>
 
                 <form className="space-y-10 text-left" onSubmit={handleRsvpSubmit}>
