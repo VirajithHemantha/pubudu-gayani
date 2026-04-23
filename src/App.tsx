@@ -19,7 +19,6 @@ const GOOGLE_SCRIPT_WEB_APP_URL = import.meta.env.VITE_GOOGLE_SCRIPT_WEB_APP_URL
 function AdminPage() {
   const [prefix, setPrefix] = useState("Mr.");
   const [name, setName] = useState("");
-  const [place, setPlace] = useState("");
   const [mode, setMode] = useState("single");
   const [generatedLink, setGeneratedLink] = useState("");
 
@@ -28,7 +27,6 @@ function AdminPage() {
     const params = new URLSearchParams();
     if (name) params.set("n", name);
     if (prefix) params.set("t", prefix);
-    if (place) params.set("p", place);
     params.set("m", mode === "both" ? "2" : "1");
     setGeneratedLink(`${baseUrl}?${params.toString()}`);
   };
@@ -98,17 +96,6 @@ function AdminPage() {
             />
           </div>
 
-          <div>
-            <label className="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400 block mb-3">Guest Place / City</label>
-            <input
-              type="text"
-              placeholder="e.g. Colombo"
-              value={place}
-              onChange={(e) => setPlace(e.target.value)}
-              className="w-full bg-ivory-dark/30 border border-gold/20 rounded-2xl px-5 py-4 focus:border-gold outline-none transition-all font-serif italic text-xl placeholder:text-stone-300"
-            />
-          </div>
-
           <button
             onClick={generateLink}
             className="w-full bg-ink text-ivory py-5 rounded-2xl text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-gold transition-all duration-500 shadow-xl"
@@ -165,8 +152,7 @@ export function MainApp() {
   const [isMuted, setIsMuted] = useState(true);
   const [rsvpForm, setRsvpForm] = useState({
     fullName: guestName ? `${guestPrefix ? guestPrefix + " " : ""}${guestName}` : "",
-    guests: guestMode === "2" ? "Both Coming" : "Coming",
-    dietaryNotes: ""
+    guests: guestMode === "2" ? "Both Coming" : "Coming"
   });
   const [wishForm, setWishForm] = useState({
     name: "",
@@ -205,15 +191,13 @@ export function MainApp() {
       await submitToGoogleSheets({
         formType: "rsvp",
         fullName: rsvpForm.fullName,
-        guests: rsvpForm.guests,
-        dietaryNotes: rsvpForm.dietaryNotes
+        guests: rsvpForm.guests
       });
 
       setRsvpStatus("success");
       setRsvpForm({
         fullName: "",
-        guests: "1 Guest (Just Me)",
-        dietaryNotes: ""
+        guests: "Coming"
       });
     } catch {
       setRsvpStatus("error");
@@ -843,20 +827,6 @@ export function MainApp() {
                         </>
                       )}
                     </select>
-                  </div>
-
-                  <div>
-                    <label className="text-[10px] uppercase tracking-[0.35em] font-bold text-stone-400 block mb-3">Dietary Notes</label>
-                    <textarea
-                      rows={4}
-                      placeholder="Allergies, Vegan, etc."
-                      value={rsvpForm.dietaryNotes}
-                      onChange={(e) => {
-                        setRsvpStatus("idle");
-                        setRsvpForm((prev) => ({ ...prev, dietaryNotes: e.target.value }));
-                      }}
-                      className="w-full bg-transparent border border-gold/30 rounded-2xl px-5 py-4 focus:border-gold outline-none transition-all text-stone-600 resize-none"
-                    />
                   </div>
 
                   <motion.button

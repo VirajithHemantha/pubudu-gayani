@@ -1,4 +1,4 @@
-const SPREADSHEET_ID = "1C6oRV6IzicPtWbywRrA9dXrgpNKlVTwySyfiGfzEJug";
+const SPREADSHEET_ID = "1gCisAaCQ-3aqKZHJV-NeAt6ctfAOBzxNLtUVkumcg04";
 const RSVP_SHEET_NAME = "rsvp";
 const WISH_SHEET_NAME = "wish";
 
@@ -31,15 +31,13 @@ function writeRsvp_(data) {
   const sheet = getOrCreateSheet_(RSVP_SHEET_NAME, [
     "Timestamp",
     "Full Name",
-    "Guests",
-    "Dietary Notes"
+    "Guests"
   ]);
 
   sheet.appendRow([
     new Date(),
     String(data.fullName || ""),
-    String(data.guests || ""),
-    String(data.dietaryNotes || "")
+    String(data.guests || "")
   ]);
 }
 
