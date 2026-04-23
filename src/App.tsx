@@ -240,6 +240,12 @@ export function MainApp() {
 
   const handleOpenEnvelope = () => {
     setIsEnvelopeOpened(true);
+    // Explicitly play audio on user gesture to unlock for iOS/Safari
+    if (audioRef.current) {
+      audioRef.current.play().catch(() => {
+        // Fallback for strict browser policies
+      });
+    }
     setTimeout(() => {
       setShowWebsite(true);
     }, 5000); // Delay to show the card before loading site
@@ -289,6 +295,33 @@ export function MainApp() {
 
   return (
     <AnimatePresence mode="wait">
+      <audio
+        ref={audioRef}
+        src="/paulyudin-wedding-485932.mp3"
+        loop
+        autoPlay
+        preload="auto"
+      />
+
+      {!isLoading && (
+        <button
+          onClick={() => {
+            const nextMuted = !isMuted;
+            setIsMuted(nextMuted);
+            if (audioRef.current) {
+              if (nextMuted) {
+                audioRef.current.pause();
+              } else {
+                audioRef.current.play().catch(console.error);
+              }
+            }
+          }}
+          className="fixed top-8 right-8 z-[150] w-12 h-12 rounded-full glass flex items-center justify-center text-gold-dark hover:scale-110 transition-transform shadow-lg border border-gold/20"
+        >
+          {isMuted ? <Volume2 size={20} /> : <VolumeX size={20} />}
+        </button>
+      )}
+
       {isLoading ? (
         <motion.div
           key="heart-loader"
@@ -514,27 +547,11 @@ export function MainApp() {
           transition={{ duration: 1.5 }}
           className="relative min-h-screen bg-ivory text-ink selection:bg-gold/20 selection:text-gold-dark overflow-x-hidden font-sans"
         >
-          <audio
-            ref={audioRef}
-            src="/paulyudin-wedding-485932.mp3"
-            loop
-            autoPlay
-            preload="auto"
-          />
-
           {/* Scroll Progress Rail */}
           <motion.div
             style={{ scaleY: scrollYProgress }}
             className="fixed left-0 top-0 bottom-0 w-1 bg-gold origin-top z-50 hidden md:block"
           />
-
-          {/* Floating Audio Control (Visual) */}
-          <button
-            onClick={() => setIsMuted(!isMuted)}
-            className="fixed top-8 right-8 z-50 w-12 h-12 rounded-full glass flex items-center justify-center text-gold-dark hover:scale-110 transition-transform"
-          >
-            {isMuted ? <Volume2 size={20} /> : <VolumeX size={20} />}
-          </button>
 
           {/* Hero Section: Split Editorial Layout */}
           <section className="relative h-screen flex flex-col md:flex-row overflow-hidden border-b border-gold/10">
