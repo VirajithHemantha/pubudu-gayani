@@ -13,7 +13,7 @@ import { Calendar, Clock, MapPin, Heart, Volume2, VolumeX, Sparkles, Copy, Exter
 import { useState, useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useSearchParams } from "react-router-dom";
 
-const WEDDING_DATE = new Date("2026-05-27T10:00:00");
+const WEDDING_DATE = new Date("2026-08-24T09:00:00");
 const GOOGLE_SCRIPT_WEB_APP_URL = import.meta.env.VITE_GOOGLE_SCRIPT_WEB_APP_URL ?? "";
 
 function AdminPage() {
@@ -433,13 +433,13 @@ export function MainApp() {
                 transition={{ delay: 0.8, duration: 1 }}
                 className="text-center z-10"
               >
-                <h1 className="text-4xl md:text-6xl font-display text-ink mb-2 leading-none tracking-tight">Ramesh</h1>
+                <h1 className="text-4xl md:text-6xl font-display text-ink mb-2 leading-none tracking-tight">Pubudu</h1>
                 <div className="flex items-center justify-center gap-6 my-4">
                   <div className="h-px w-8 bg-gold/30" />
                   <span className="text-2xl md:text-4xl font-serif italic text-gold-dark">&</span>
                   <div className="h-px w-8 bg-gold/30" />
                 </div>
-                <h1 className="text-4xl md:text-6xl font-display text-ink leading-none tracking-tight">Sewwandi</h1>
+                <h1 className="text-4xl md:text-6xl font-display text-ink leading-none tracking-tight">Gayani</h1>
               </motion.div>
             </motion.div>
           </div>
@@ -505,7 +505,7 @@ export function MainApp() {
 
                 <div className="flex flex-col items-center gap-2 mb-8">
                   <p className="text-stone-400 text-[9px] uppercase tracking-[0.4em] mb-4">To witness and bless the union of</p>
-                  <span className="text-4xl md:text-5xl font-serif italic text-gold-dark tracking-wider drop-shadow-sm px-4">Ramesh & Sewwandi</span>
+                  <span className="text-4xl md:text-5xl font-serif italic text-gold-dark tracking-wider drop-shadow-sm px-4">Pubudu & Gayani</span>
                 </div>
                 <div className="flex items-center gap-4 mb-8">
                   <div className="h-px w-6 bg-gold/20" />
@@ -575,7 +575,7 @@ export function MainApp() {
               {/* Vertical Rail Text */}
               <div className="absolute left-8 bottom-12 hidden md:block">
                 <span className="vertical-text text-[10px] uppercase tracking-[0.8em] text-white/60 font-medium">
-                  EST. MAY TWENTY SEVENTH • TWO THOUSAND TWENTY SIX
+                  EST. AUGUST TWENTY FOURTH • TWO THOUSAND TWENTY SIX
                 </span>
               </div>
             </div>
@@ -606,15 +606,15 @@ export function MainApp() {
                 </div>
 
                 <h1 className="text-7xl md:text-[120px] leading-[0.85] mb-12 font-display">
-                  Ramesh <br />
-                  <span className="italic text-gold-dark ml-8 md:ml-16">&</span> Sewwandi
+                  Pubudu <br />
+                  <span className="italic text-gold-dark ml-8 md:ml-16">&</span> Gayani
                 </h1>
 
                 <div className="flex flex-col gap-6">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-5xl font-serif italic text-gold">27</span>
+                    <span className="text-5xl font-serif italic text-gold">24</span>
                     <div className="flex flex-col">
-                      <span className="text-xs uppercase tracking-widest font-bold">May</span>
+                      <span className="text-xs uppercase tracking-widest font-bold">August</span>
                       <span className="text-xs uppercase tracking-widest text-stone-400">2026</span>
                     </div>
                   </div>
@@ -666,7 +666,7 @@ export function MainApp() {
           <section className="py-40 bg-ivory-dark relative overflow-hidden">
             {/* Decorative Oversized Number */}
             <div className="absolute -left-20 top-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-              <span className="text-[400px] font-display leading-none">27</span>
+              <span className="text-[400px] font-display leading-none">24</span>
             </div>
 
             <div className="max-w-4xl mx-auto px-8 relative z-10">
@@ -681,11 +681,11 @@ export function MainApp() {
                     <span className="italic text-gold">Invitation</span>
                   </h2>
                   <p className="text-stone-600 font-serif text-lg italic leading-relaxed text-center md:text-left mb-4">
-                    Mr. & Mrs. Marasingha <br />
+                    L.G. Thilakarathna / K.G. Somalatha <br />
                     <span className="text-sm not-italic uppercase tracking-widest text-stone-400">Groom's Parents</span>
                   </p>
                   <p className="text-stone-600 font-serif text-lg italic leading-relaxed text-center md:text-left mb-8">
-                    Mr. & Mrs. Weerarathne <br />
+                    W.A. Premachandra / W. Chandrani <br />
                     <span className="text-sm not-italic uppercase tracking-widest text-stone-400">Bride's Parents</span>
                   </p>
                   {guestName && (
@@ -706,7 +706,7 @@ export function MainApp() {
                 >
                   <div className="w-full h-full rounded-t-full overflow-hidden">
                     <img
-                      src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&q=80&w=1000"
+                      src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/657855907.jpg?k=f76497c1e06b8070f1013454caf5b35f68b7ca274193fcec57aff3c32ccda66c&o="
                       alt="Invitation Detail"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
@@ -731,15 +731,15 @@ export function MainApp() {
                 </div>
                 <div className="h-px flex-1 bg-gold/20 mx-8 hidden md:block" />
                 <div className="text-right">
-                  <span className="text-stone-400 font-serif italic text-xl">Royal Dream Palace</span>
+                  <span className="text-stone-400 font-serif italic text-xl">Sisila Rest Reception Hall</span>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-3 gap-px bg-gold/20 border border-gold/20">
                 {[
-                  { icon: <Calendar size={24} />, title: "The Date", detail: "Wednesday, May 27", sub: "2026" },
-                  { icon: <Clock size={24} />, title: "The Time", detail: "10:00 AM", sub: "Poruwa Ceremony" },
-                  { icon: <MapPin size={24} />, title: "The Venue", detail: "Royal Dream Palace", sub: "Aththanagalla" }
+                  { icon: <Calendar size={24} />, title: "The Date", detail: "Monday, August 24", sub: "2026" },
+                  { icon: <Clock size={24} />, title: "The Time", detail: "09:00 AM - 03:00 PM", sub: "Poruwa: 10:00 AM | Registration: 11:00 AM" },
+                  { icon: <MapPin size={24} />, title: "The Venue", detail: "Sisila Rest Reception Hall", sub: "Gampola" }
                 ].map((item, i) => (
                   <motion.div
                     key={i}
@@ -768,14 +768,14 @@ export function MainApp() {
                   className="bg-white border border-gold/20 rounded-3xl p-8 md:p-12 w-full shadow-xl"
                 >
                   <span className="text-gold-dark uppercase tracking-[0.4em] text-[10px] font-bold block mb-4">Venue Location</span>
-                  <h2 className="text-4xl md:text-5xl font-display mb-6">Royal Dream Palace</h2>
-                  <p className="text-stone-500 font-serif italic text-xl mb-8">Aththanagalla, Sri Lanka</p>
+                  <h2 className="text-4xl md:text-5xl font-display mb-6">Sisila Rest Reception Hall</h2>
+                  <p className="text-stone-500 font-serif italic text-xl mb-8">145/8 nuwaraeliya road, Gampola 20500, Sri Lanka</p>
                   <div className="space-y-3 text-stone-500 text-sm uppercase tracking-[0.2em]">
-                    <p>Wednesday, May 27, 2026</p>
-                    <p>10:00 AM - 04:00 PM</p>
+                    <p>Monday, August 24, 2026</p>
+                    <p>09:00 AM - 03:00 PM</p>
                   </div>
                   <a
-                    href="https://maps.google.com/?q=Royal+Dream+Palace+Aththanagalla"
+                    href="https://maps.app.goo.gl/g7fMr1T4FSMGUWGA6"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-ink text-ivory rounded-full text-[10px] uppercase tracking-[0.35em] font-bold hover:bg-gold transition-colors"
@@ -804,7 +804,7 @@ export function MainApp() {
                   </p>
                 )}
                 <p className="text-stone-400 font-serif italic text-xl mb-16">
-                  Kindly respond by 30th April
+                  Kindly respond by 10th August
                 </p>
 
                 <form className="space-y-10 text-left" onSubmit={handleRsvpSubmit}>
@@ -931,8 +931,8 @@ export function MainApp() {
           <footer className="py-24 bg-ivory-dark text-center">
             <div className="max-w-4xl mx-auto px-8">
               <div className="h-px w-full bg-gold/10 mb-16" />
-              <h2 className="text-4xl font-display mb-4">R <span className="text-gold italic">&</span> S</h2>
-              <p className="text-[9px] uppercase tracking-[0.6em] text-stone-400 mb-12">Ramesh & Sewwandi • 2026</p>
+              <h2 className="text-4xl font-display mb-4">P <span className="text-gold italic">&</span> G</h2>
+              <p className="text-[9px] uppercase tracking-[0.6em] text-stone-400 mb-12">Pubudu & Gayani • 2026</p>
               <div className="flex justify-center gap-8 text-gold/40">
                 <Heart size={16} />
                 <Sparkles size={16} />
