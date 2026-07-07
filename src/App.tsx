@@ -294,7 +294,7 @@ export function MainApp() {
   }, [isMuted, showWebsite, isEnvelopeOpened]);
 
   return (
-    <AnimatePresence mode="wait">
+    <>
       <audio
         ref={audioRef}
         src="/nim-him-sewwa.mp3"
@@ -321,6 +321,8 @@ export function MainApp() {
           {isMuted ? <Volume2 size={20} /> : <VolumeX size={20} />}
         </button>
       )}
+
+      <AnimatePresence mode="wait">
 
       {isLoading ? (
         <motion.div
@@ -942,7 +944,8 @@ export function MainApp() {
           </footer>
         </motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </>
   );
 }
 
